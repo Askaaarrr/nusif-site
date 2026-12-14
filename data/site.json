@@ -1,0 +1,20 @@
+{
+  "board": [
+    {"name":"Askar Shilderkhan","role":"President"},
+    {"name":"Aiken Beralina","role":"Vice-President"},
+    {"name":"Daniil Dobronravov","role":"Portfolio Manager"},
+    {"name":"Dzhangir Mukhanov","role":"Portfolio Manager"}
+  ],
+  "departments": [
+    {"name":"Equity Research","filled":4,"seats":9},
+    {"name":"Quantitative Strategies","filled":1,"seats":3},
+    {"name":"Communications","filled":2,"seats":3},
+    {"name":"Talent & Culture","filled":1,"seats":3},
+    {"name":"Learning & Development","filled":3,"seats":3},
+    {"name":"Partnerships & Events","filled":5,"seats":5}
+  ],
+  "research": [
+    {"tag":"Initiation of coverage, Nov 2026","title":"Morningstar (MORN): priced as an AI casualty, positioned as an AI supplier","result":"BUY, target $298","file":"research/MORN_Equity_Research.pdf"},
+    {"tag":"Freedom Investment Challenge 2026","title":"AI infrastructure portfolio: Fortinet, Freeport-McMoRan, Constellation Energy","result":"1st place of 97 teams","file":"research/FIC_2026_FTNT_FCX_CEG.pdf"}
+  ]
+}

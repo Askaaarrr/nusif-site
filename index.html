@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NUSIF, Nazarbayev University Student Investment Fund</title>
+<meta name="claude:search" content="Website of a university student investment fund. Shows the live portfolio with weights, returns and a NAV chart, the fund's investment rules, research reports and the team. Clean aluminium and black design with an orange accent, like a fund factsheet.">
+<meta name="description" content="NUSIF is the student investment fund at Nazarbayev University, Astana. Live portfolio, research and team.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <a class="logo" href="#">NUSIF</a>
+    <nav class="scroll"><a href="#portfolio">Portfolio</a><a href="#rules">How we invest</a><a href="#research">Research</a><a href="#team">Team</a><a href="#join">Join</a></nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="kicker">Nazarbayev University Student Investment Fund, Astana</p>
+    <h1>Students running a real portfolio, in public.</h1>
+    <p class="lead">We pitch stocks, argue about them in committee, and buy the ones that survive. Every position below is held in the fund's brokerage account. Prices update after each US market close.</p>
+    <div class="scale" id="scale" aria-label="Portfolio weights"></div>
+    <div class="readout" id="readout"></div>
+  </div>
+</section>
+
+<section id="portfolio" class="band">
+  <div class="wrap">
+    <h2 id="perf-title">Portfolio</h2>
+    <p class="muted" id="asof"></p>
+    <div class="chartbox"><svg id="nav" role="img" aria-label="Fund value indexed to 100"></svg></div>
+    <div class="scroll"><table class="hold" id="hold">
+      <thead><tr><th>Stock</th><th>Sector</th><th class="n">Weight</th><th class="n">Price</th><th class="n">Avg cost</th><th class="n">Return</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <div class="notes" id="notes"></div>
+  </div>
+</section>
+
+<section id="rules" class="band alt">
+  <div class="wrap">
+    <h2>How we invest</h2>
+    <div class="grid4">
+      <div><b>10%</b><span>target weight per stock, allowed range 5 to 15%</span></div>
+      <div><b>10%</b><span>minimum cash at all times</span></div>
+      <div><b>15%</b><span>maximum drawdown we accept on the whole fund</span></div>
+      <div><b>~6 mo</b><span>holding horizon for a new idea</span></div>
+    </div>
+    <p class="body">Long only, no leverage, no derivatives. A stock gets in only after a member pitches it with a valuation and a written thesis, and the committee votes. Every position has an exit rule written down on the day we buy it, usually a stop on the daily close and a target price where we take partial profit. We compare each stock against the average analyst target and the fund against the S&amp;P 500.</p>
+  </div>
+</section>
+
+<section id="research" class="band">
+  <div class="wrap">
+    <h2>Research</h2>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<section id="team" class="band alt">
+  <div class="wrap">
+    <h2>Team</h2>
+    <div class="board" id="board"></div>
+    <div class="depts" id="depts"></div>
+  </div>
+</section>
+
+<section id="join" class="band dark">
+  <div class="wrap">
+    <h2>Join NUSIF</h2>
+    <p class="body">We take new members each semester on merit: a stock pitch, attendance and work in your department. For Spring 2027 we have open seats in Equity Research, Quantitative Strategies, Communications and Talent &amp; Culture.</p>
+    <p class="body" id="contact">Write to us on Telegram or find us on campus.<!-- TODO: add contact --></p>
+  </div>
+</section>
+
+<footer class="wrap foot">
+  <p>NUSIF is a student organisation at Nazarbayev University. Nothing on this site is investment advice. Past returns say nothing certain about future ones.</p>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

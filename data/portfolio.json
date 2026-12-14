@@ -1,0 +1,92 @@
+{
+  "asof": "2026-12-11",
+  "source": "Freedom Broker snapshot",
+  "holdings_updated": "2026-12-14",
+  "cash_weight": 0.5029,
+  "open_return": -0.108,
+  "positions": [
+    {
+      "ticker": "UNH",
+      "name": "UnitedHealth Group",
+      "sector": "Health Care",
+      "note": "Managed care at a cyclical low. Exit if the 2027 EPS guide comes in below $21.",
+      "cost": 410.15,
+      "price": 342.0,
+      "weight": 0.0991,
+      "manual": false
+    },
+    {
+      "ticker": "MORN",
+      "name": "Morningstar",
+      "sector": "Financials",
+      "note": "NUSIF initiation, BUY, 12-month target $298.",
+      "research": "research/MORN_Equity_Research.pdf",
+      "cost": 234.45,
+      "price": 229.07,
+      "weight": 0.0885,
+      "manual": false
+    },
+    {
+      "ticker": "ADBE",
+      "name": "Adobe",
+      "sector": "Technology",
+      "note": "Priced as a broken business model, but free cash flow yield is above 10% and buybacks shrink the share count about 3% a year.",
+      "cost": 237.47,
+      "price": 207.92,
+      "weight": 0.0803,
+      "manual": false
+    },
+    {
+      "ticker": "CORE",
+      "name": "Solidcore Resources",
+      "sector": "Materials (gold)",
+      "note": "Gold producer listed on AIX, Astana. Target $15.88.",
+      "cost": 12.66,
+      "price": 10.08,
+      "weight": 0.0769,
+      "manual": true
+    },
+    {
+      "ticker": "GOOGL",
+      "name": "Alphabet",
+      "sector": "Communication Services",
+      "note": "Search, YouTube and Cloud throw off huge cash. The P/E has compressed to the mid-teens while AI capex peaks.",
+      "cost": 282.66,
+      "price": 270.93,
+      "weight": 0.0523,
+      "manual": false
+    },
+    {
+      "ticker": "CEG",
+      "name": "Constellation Energy",
+      "sector": "Utilities",
+      "note": "Nuclear power for data centres. Our Freedom Investment Challenge pick, target $367.53.",
+      "research": "research/FIC_2026_FTNT_FCX_CEG.pdf",
+      "cost": 253.67,
+      "price": 226.98,
+      "weight": 0.0439,
+      "manual": false
+    },
+    {
+      "ticker": "FTNT",
+      "name": "Fortinet",
+      "sector": "Technology",
+      "note": "Network security. Our Freedom Investment Challenge pick, target $171.57.",
+      "research": "research/FIC_2026_FTNT_FCX_CEG.pdf",
+      "cost": 173.0,
+      "price": 173.9,
+      "weight": 0.0336,
+      "manual": false
+    },
+    {
+      "ticker": "TTWO",
+      "name": "Take-Two Interactive",
+      "sector": "Communication Services",
+      "note": "GTA VI release cycle.",
+      "cost": 232.62,
+      "price": 232.48,
+      "weight": 0.0225,
+      "manual": false
+    }
+  ]
+}
