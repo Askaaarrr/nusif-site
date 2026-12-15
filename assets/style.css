@@ -16,7 +16,13 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 .bar nav{display:flex;gap:20px;margin-left:auto;white-space:nowrap}
 .bar nav a{text-decoration:none;color:var(--mute);padding:10px 0}
 .bar nav a:hover,.bar nav a:focus-visible{color:var(--ink)}
-.hero{padding:56px 0 40px}
+.hero{padding:72px 0 56px}
+.hero.dark .kicker,.hero.dark .readout span{color:#9a9ca2}
+.hero.dark .scale{border-color:#eceded;background:#1d1e21}
+.hero.dark .scale div{border-color:#eceded}
+.hero.dark .scale .cash{background:repeating-linear-gradient(135deg,transparent 0 6px,#3a3c41 6px 7px)}
+.hero.dark .readout b{color:#fff}
+.hero.dark .readout div:first-child b{color:#ff4f00}
 .kicker{color:var(--mute);margin:0 0 8px}
 h1{font-size:clamp(34px,5vw,52px);line-height:1.05;font-weight:500;margin:0 0 16px;max-width:16ch}
 h2{font-size:32px;line-height:1.1;font-weight:500;margin:0 0 8px}
@@ -35,9 +41,14 @@ h2{font-size:32px;line-height:1.1;font-weight:500;margin:0 0 8px}
 .band{padding:56px 0;border-top:1px solid var(--line)}
 .alt{background:var(--card)}
 .dark{background:#111;color:#eceded}
+.dark a{color:#ff4f00}
+.hero.dark{border-bottom:0}
+.top{backdrop-filter:blur(8px)}
+.cards a{transition:border-color .15s,transform .15s}.cards a:hover{transform:translateY(-2px)}
+@media(prefers-reduced-motion:reduce){.cards a{transition:none}.cards a:hover{transform:none}}
 .chartbox{background:var(--card);border:1px solid var(--line);padding:12px;margin-bottom:24px}
-#nav{width:100%;height:260px;display:block}
-#nav text{fill:var(--mute);font:12px Geist,system-ui}
+.chartbox{position:relative;height:300px}
+#nav{width:100%;height:100%}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
 th{font-weight:500;color:var(--mute);font-size:14px}

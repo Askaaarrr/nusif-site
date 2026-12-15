@@ -18,7 +18,7 @@
   </div>
 </header>
 
-<section class="hero">
+<section class="hero dark">
   <div class="wrap">
     <p class="kicker">Nazarbayev University Student Investment Fund, Astana</p>
     <h1>Students running a real portfolio, in public.</h1>
@@ -32,7 +32,7 @@
   <div class="wrap">
     <h2 id="perf-title">Portfolio</h2>
     <p class="muted" id="asof"></p>
-    <div class="chartbox"><svg id="nav" role="img" aria-label="Fund value indexed to 100"></svg></div>
+    <div class="chartbox"><canvas id="nav" role="img" aria-label="Fund value indexed to 100 against the S&amp;P 500"></canvas></div>
     <div class="scroll"><table class="hold" id="hold">
       <thead><tr><th>Stock</th><th>Sector</th><th class="n">Weight</th><th class="n">Price</th><th class="n">Avg cost</th><th class="n">Return</th></tr></thead>
       <tbody></tbody>
@@ -73,7 +73,7 @@
   <div class="wrap">
     <h2>Join NUSIF</h2>
     <p class="body">We take new members each semester on merit: a stock pitch, attendance and work in your department. For Spring 2027 we have open seats in Equity Research, Quantitative Strategies, Communications and Talent &amp; Culture.</p>
-    <p class="body" id="contact">Write to us on Telegram or find us on campus.<!-- TODO: add contact --></p>
+    <p class="body" id="contact">Message our President on Telegram: <a href="https://t.me/AskarShilderkhan">@AskarShilderkhan</a>. Or find us at Nazarbayev University, Astana.</p>
   </div>
 </section>
 
@@ -81,6 +81,7 @@
   <p>NUSIF is a student organisation at Nazarbayev University. Nothing on this site is investment advice. Past returns say nothing certain about future ones.</p>
 </footer>
 
+<script src="assets/chart.umd.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>

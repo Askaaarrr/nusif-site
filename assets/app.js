@@ -66,34 +66,31 @@ function render(p, site, hist) {
 }
 
 function drawChart(hist) {
-  const svg = $('#nav');
-  const draw = () => {
-    const W = svg.clientWidth, H = svg.clientHeight, L = 52, R = 70, T = 14, B = 26;
-    if (!W || hist.length < 2) return;
-    const t0 = new Date(hist[0].date).getTime(), t1 = new Date(hist[hist.length-1].date).getTime();
-    const f = r => r.fund, g = r => r.spy, sb = hist.some(r => r.spy);
-    const vals = hist.map(f).concat(sb ? hist.filter(r => r.spy).map(g) : []);
-    let lo = Math.min(...vals), hi = Math.max(...vals); const pad = (hi - lo) * .15 || 1; lo -= pad; hi += pad;
-    const x = d => L + (new Date(d).getTime() - t0) / (t1 - t0 || 1) * (W - L - R);
-    const y = v => T + (hi - v) / (hi - lo) * (H - T - B);
-    const line = (rows, fn) => rows.map((r, i) => (i ? 'L' : 'M') + x(r.date).toFixed(1) + ',' + y(fn(r)).toFixed(1)).join('');
-    const ticks = [lo + pad, (lo + hi) / 2, hi - pad];
-    const lab = v => v.toFixed(0);
-    const ink = getComputedStyle(document.body).color;
-    let s = ticks.map(v => `<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" opacity=".12"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${lab(v)}</text>`).join('');
-    s += `<text x="${L}" y="${H-6}">${fmtDate(hist[0].date)}</text><text x="${W-R}" y="${H-6}" text-anchor="end">${fmtDate(hist[hist.length-1].date)}</text>`;
-    const sp = hist.filter(r => r.spy);
-    if (sb && sp.length > 1) {
-      const l = sp[sp.length-1];
-      s += `<path d="${line(sp, g)}" fill="none" stroke="${ink}" stroke-width="1.5" stroke-dasharray="4 4" opacity=".6"/><text x="${x(l.date)+6}" y="${y(g(l))+4}">S&amp;P 500</text>`;
+  if (!window.Chart || hist.length < 2) return;
+  const mute = '#8a8d93';
+  const grid = 'rgba(128,128,128,.15)';
+  const hasSpy = hist.some(r => r.spy);
+  new Chart($('#nav'), {
+    type: 'line',
+    data: {
+      labels: hist.map(r => fmtDate(r.date)),
+      datasets: [
+        {label: 'NUSIF', data: hist.map(r => r.fund), borderColor: '#ff4f00', backgroundColor: 'rgba(255,79,0,.08)', fill: true, borderWidth: 2.5, pointRadius: hist.length < 40 ? 3 : 0, tension: .25},
+        ...(hasSpy ? [{label: 'S&P 500', data: hist.map(r => r.spy), borderColor: mute, borderDash: [5, 5], borderWidth: 1.5, pointRadius: 0, tension: .25}] : [])
+      ]
+    },
+    options: {
+      maintainAspectRatio: false, interaction: {mode: 'index', intersect: false},
+      plugins: {
+        legend: {position: 'top', align: 'start', labels: {color: mute, boxWidth: 14, font: {family: 'Geist'}}},
+        tooltip: {callbacks: {label: c => `${c.dataset.label}: ${pct(c.parsed.y / 100 - 1)}`}}
+      },
+      scales: {
+        x: {grid: {display: false}, ticks: {color: mute, maxTicksLimit: 6, font: {family: 'Geist'}}},
+        y: {grid: {color: grid}, ticks: {color: mute, font: {family: 'Geist'}}, title: {display: true, text: '1 Nov 2026 = 100', color: mute}}
+      }
     }
-    const l = hist[hist.length-1];
-    s += `<path d="${line(hist, f)}" fill="none" stroke="#ff4f00" stroke-width="2.5"/>`
-      + hist.map(r => `<circle cx="${x(r.date)}" cy="${y(f(r))}" r="${hist.length < 30 ? 3 : 0}" fill="#ff4f00"/>`).join('')
-      + `<text x="${x(l.date)+6}" y="${y(f(l))+4}" style="fill:#ff4f00;font-weight:600">NUSIF</text>`;
-    svg.innerHTML = s;
-  };
-  const ro = new ResizeObserver(draw); ro.observe(svg);
+  });
 }
 
 Promise.all([get('data/portfolio.json'), get('data/site.json'), get('data/nav_index.csv', 'text')])
