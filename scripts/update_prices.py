@@ -29,8 +29,8 @@ else:
         prices[p["ticker"]] = round(float(px[p["yahoo"]].dropna().iloc[-1]), 2) if p.get("yahoo") else p.get("manual_price", p["cost"])
     spy = px["SPY"].dropna()
     def spy_on(d):
-        s = spy[spy.index <= d]
-        return float(s.iloc[-1]) if len(s) else None
+        s = spy[spy.index <= d]  # last close on or before d, else the first one after
+        return float(s.iloc[-1]) if len(s) else float(spy[spy.index >= d].iloc[0])
 
 nav = H["cash"] + sum(p["qty"] * prices[p["ticker"]] for p in H["positions"])
 pos = []
