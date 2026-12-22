@@ -1,9 +1,9 @@
 {
-  "asof": "2026-12-17",
+  "asof": "2026-12-21",
   "source": "Yahoo Finance",
   "holdings_updated": "2026-12-14",
-  "cash_weight": 0.5002,
-  "open_return": -0.0986,
+  "cash_weight": 0.4966,
+  "open_return": -0.0855,
   "positions": [
     {
       "ticker": "UNH",
@@ -11,8 +11,8 @@
       "sector": "Health Care",
       "note": "Managed care at a cyclical low. Exit if the 2027 EPS guide comes in below $21.",
       "cost": 410.15,
-      "price": 349.16,
-      "weight": 0.1007,
+      "price": 348.73,
+      "weight": 0.0998,
       "manual": false
     },
     {
@@ -22,8 +22,8 @@
       "note": "NUSIF initiation, BUY, 12-month target $298.",
       "research": "research/MORN_Equity_Research.pdf",
       "cost": 234.45,
-      "price": 221.7,
-      "weight": 0.0852,
+      "price": 220.38,
+      "weight": 0.0841,
       "manual": false
     },
     {
@@ -32,8 +32,8 @@
       "sector": "Technology",
       "note": "Priced as a broken business model, but free cash flow yield is above 10% and buybacks shrink the share count about 3% a year.",
       "cost": 237.47,
-      "price": 202.45,
-      "weight": 0.0778,
+      "price": 202.61,
+      "weight": 0.0773,
       "manual": false
     },
     {
@@ -43,7 +43,7 @@
       "note": "Gold producer listed on AIX, Astana. Target $15.88.",
       "cost": 12.66,
       "price": 10.08,
-      "weight": 0.0765,
+      "weight": 0.076,
       "manual": true
     },
     {
@@ -52,8 +52,8 @@
       "sector": "Communication Services",
       "note": "Search, YouTube and Cloud throw off huge cash. The P/E has compressed to the mid-teens while AI capex peaks.",
       "cost": 282.66,
-      "price": 279.92,
-      "weight": 0.0538,
+      "price": 290.16,
+      "weight": 0.0554,
       "manual": false
     },
     {
@@ -63,8 +63,8 @@
       "note": "Nuclear power for data centres. Our Freedom Investment Challenge pick, target $367.53.",
       "research": "research/FIC_2026_FTNT_FCX_CEG.pdf",
       "cost": 253.67,
-      "price": 268.03,
-      "weight": 0.0515,
+      "price": 280.73,
+      "weight": 0.0536,
       "manual": false
     },
     {
@@ -74,8 +74,8 @@
       "note": "Network security. Our Freedom Investment Challenge pick, target $171.57.",
       "research": "research/FIC_2026_FTNT_FCX_CEG.pdf",
       "cost": 173.0,
-      "price": 179.48,
-      "weight": 0.0345,
+      "price": 195.13,
+      "weight": 0.0372,
       "manual": false
     },
     {
@@ -84,8 +84,8 @@
       "sector": "Communication Services",
       "note": "GTA VI release cycle.",
       "cost": 232.62,
-      "price": 205.49,
-      "weight": 0.0197,
+      "price": 209.97,
+      "weight": 0.02,
       "manual": false
     }
   ]
