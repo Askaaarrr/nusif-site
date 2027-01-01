@@ -8,7 +8,7 @@ data/nav_index.csv (fund and S&P 500 indexed to 100).
 Usage: python scripts/update_prices.py            # live prices from Yahoo
        python scripts/update_prices.py --offline  # use "price" fields in holdings
 """
-import csv, json, os, pathlib, sys
+import csv, json, os, pathlib, sys, time
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 H = json.loads(os.environ.get("HOLDINGS_JSON") or (ROOT / "private/holdings.json").read_text())
@@ -21,9 +21,25 @@ if offline:
     asof, source = H["prices_asof"], H.get("prices_source", "broker")
     prices = {p["ticker"]: p["price"] for p in H["positions"]}
 else:
+    import pandas as pd
     import yfinance as yf
     syms = sorted({p["yahoo"] for p in H["positions"] if p.get("yahoo")} | {"SPY"})
-    px = yf.download(syms, start=H["inception"], auto_adjust=False, progress=False)["Close"].dropna(how="all")
+    def closes(sym, tries=4):
+        # One ticker at a time: parallel downloads can lock the yfinance cache and return no data.
+        for i in range(tries):
+            if i:
+                time.sleep(10 * i)
+            try:
+                s = yf.Ticker(sym).history(start=H["inception"], auto_adjust=False)["Close"].dropna()
+            except Exception as e:
+                print(f"{sym}: attempt {i + 1} failed: {e}")
+                continue
+            if len(s):
+                s.index = s.index.tz_localize(None).normalize()
+                return s
+            print(f"{sym}: attempt {i + 1} returned no prices")
+        sys.exit(f"No Yahoo prices for {sym} after {tries} attempts, data files left unchanged")
+    px = pd.DataFrame({s: closes(s) for s in syms}).sort_index()
     asof, source = px.index[-1].strftime("%Y-%m-%d"), "Yahoo Finance"
     for p in H["positions"]:
         prices[p["ticker"]] = round(float(px[p["yahoo"]].dropna().iloc[-1]), 2) if p.get("yahoo") else p.get("manual_price", p["cost"])
